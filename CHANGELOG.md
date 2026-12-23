@@ -1,5 +1,9 @@
 # Change history
 
+## 0.1.1 | Licensing and prompt portability
+
+Includes both licence texts, clarifies attribution and adds explicit standalone prompt instructions. Analytical formats are unchanged.
+
 ## Public repository migration
 
 The methodology version is retained. Links, attribution paths and validation entry points were updated for this independent Git history. Earlier version notes record the original project. Use the current repository and exact commit for verification. The migration commit runs the release checks. Subsequent checks can be started manually.

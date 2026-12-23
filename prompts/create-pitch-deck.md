@@ -1,8 +1,6 @@
-# Create a pitch deck
-
 Create a pitch deck from the business idea, concept, fictional company, documents or financial materials I provide.
 
-Use the Create a Pitch Deck methodology at https://github.com/jagdeepisb/eqwitty-create-pitch-deck. Resolve its latest published release to an exact source commit, then read README.md, AGENTS.md, workflows/create.md and relevant handbook and schema instructions from that revision. If no release exists, pin an accessible commit and identify it as unpublished. If the repository or my materials cannot be accessed, disclose the missing inputs rather than claiming compliance.
+Use the Create a Pitch Deck methodology at https://github.com/jagdeepisb/eqwitty-create-pitch-deck. Resolve its latest published release to an exact source commit, then read README.md, AGENTS.md, workflows/create.md and relevant handbook and schema instructions from that revision. If no release exists, pin an accessible commit and identify it as unpublished. If the repository or my materials cannot be accessed, disclose the missing inputs rather than claiming compliance. In standalone mode, continue with the instructions below, label the result as an independent draft and identify any checks that require the unavailable files. Keep confidential details out of public searches.
 
 Establish my audience, decision, company stage, business model, geography, currency and available evidence. Proceed with a clearly stated interpretation when my brief is incomplete; ask only for information essential to prevent a materially misleading result. Distinguish real companies, proposed concepts and explicitly fictional exercises. Do not invent operating history, traction, customers, credentials, financial facts or citations. Label hypotheses, assumptions, estimates, forecasts and unknowns. Research material external claims where necessary and authorized, using reliable sources without exposing confidential inputs.
 

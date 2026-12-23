@@ -69,9 +69,14 @@ The toolkit creates new presentations and includes basic creation quality checks
 
 The [initial acceptance record](release/acceptance.md) documents the synthetic tests and their limitations. The release workflow repeats validation on the exact release commit.
 
+[Release requirements](RELEASE.md)
+
 ## Licensing
 
-[MIT code license](LICENSE) · [CC BY 4.0 methodology and attribution](NOTICE.md) · [Release requirements](RELEASE.md)
+Original methodology, educational content, prompts and instructional templates use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Original code, scripts and automated tests use [MIT](LICENSES/MIT.txt). All rights reserved for Eqwitty branding, logos and visual identity. Fonts and other third-party material retain their own terms.
+
+See the [licensing guide](LICENSE.md) for attribution and mixed files, and [notices](NOTICE.md) for credits and third-party rights.
+
 
 Do not publish confidential inputs in repository issues, pull requests or CI.
 
