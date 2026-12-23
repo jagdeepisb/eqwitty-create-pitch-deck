@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.2.0",
+  "brief": {
+    "company_name": "Fictional subscription test",
+    "legal_entity": "None; test only",
+    "as_of": "2026-12-01",
+    "jurisdictions": [],
+    "audience": "Test reviewers",
+    "decision": "Validate model records",
+    "stage": "pre_product",
+    "currency": "USD",
+    "variant": "live",
+    "confidentiality": "Synthetic fixture",
+    "unknowns": [
+      "No actual operating history"
+    ]
+  },
+  "business": {
+    "purpose": "Test schema references",
+    "products": [
+      "Hypothetical service"
+    ],
+    "customer_segments": [],
+    "buyers": [],
+    "payers": [],
+    "revenue_engines": [
+      {
+        "id": "engine1",
+        "model": "subscription_saas",
+        "segment": "Hypothetical",
+        "pricing_unit": "Unknown",
+        "recognition_basis": "Unknown",
+        "variable_costs": [],
+        "acquisition_loop": "Unknown",
+        "capital_requirements": "Unknown",
+        "limiting_constraints": []
+      }
+    ],
+    "overlays": [],
+    "material_questions": [],
+    "risks": []
+  },
+  "sources": [],
+  "claims": [],
+  "metrics": [],
+  "modules": [],
+  "slides": [],
+  "reviews": [],
+  "model_records": [
+    {
+      "engine_id": "engine1",
+      "model": "subscription_saas",
+      "fields": {
+        "contract_terms": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "pricing_tiers": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "subscription_revenue": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "opening_arr": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "new_arr": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "expansion_arr": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "contraction_arr": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "churn_arr": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "closing_arr": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "logo_retention": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "revenue_retention": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "gross_margin": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "acquisition_cost": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "payback": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "sales_cycle": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "concentration": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        },
+        "renewal_schedule": {
+          "status": "unknown",
+          "claim_ids": [],
+          "metric_ids": [],
+          "note": "Synthetic sparse-input fixture"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "version": "1",
+  "company": "Northline (fictional)",
+  "kind": "fictional",
+  "theme": {
+    "background": "F8F6F1",
+    "ink": "192A2E",
+    "accent": "176154"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "label": "Synthetic test inputs"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "m1",
+      "label": "Pilot demand",
+      "value": 12,
+      "unit": "orders",
+      "period": "Month 1",
+      "status": "fictional",
+      "source_id": "s1"
+    },
+    {
+      "id": "m2",
+      "label": "Pilot demand",
+      "value": 18,
+      "unit": "orders",
+      "period": "Month 2",
+      "status": "fictional",
+      "source_id": "s1"
+    },
+    {
+      "id": "m3",
+      "label": "Pilot demand",
+      "value": 24,
+      "unit": "orders",
+      "period": "Month 3",
+      "status": "fictional",
+      "source_id": "s1"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "title": "Northline: a fictional packaging concept",
+      "eyebrow": "Fictional test case",
+      "body": [
+        "An example for testing deck mechanics."
+      ],
+      "labels": [],
+      "metric_ids": [],
+      "source_ids": [],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": []
+    },
+    {
+      "id": "thesis",
+      "layout": "statement",
+      "title": "A reuse model needs a reliable return loop",
+      "eyebrow": "Fictional test case",
+      "body": [
+        "The concept tests collection logistics before scaling.",
+        "The example makes no claim about actual customers."
+      ],
+      "labels": [],
+      "metric_ids": [],
+      "source_ids": [],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": []
+    },
+    {
+      "id": "tradeoff",
+      "layout": "columns",
+      "title": "Two constraints drive the operating model",
+      "eyebrow": "Fictional test case",
+      "body": [
+        "Collection distance changes variable cost.",
+        "Return frequency affects available inventory."
+      ],
+      "labels": [
+        "Logistics",
+        "Inventory"
+      ],
+      "metric_ids": [],
+      "source_ids": [],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": []
+    },
+    {
+      "id": "counts",
+      "layout": "metrics",
+      "title": "The same observations appear in each view",
+      "eyebrow": "Fictional test case",
+      "body": [],
+      "labels": [],
+      "metric_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "source_ids": [
+        "s1"
+      ],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": []
+    },
+    {
+      "id": "demand",
+      "layout": "bar",
+      "title": "Illustrative order volume by month",
+      "eyebrow": "Fictional test case",
+      "body": [
+        "All data are fictional."
+      ],
+      "labels": [],
+      "metric_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "source_ids": [
+        "s1"
+      ],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": []
+    },
+    {
+      "id": "trend",
+      "layout": "line",
+      "title": "Illustrative demand trajectory",
+      "eyebrow": "Fictional test case",
+      "body": [],
+      "labels": [],
+      "metric_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "source_ids": [
+        "s1"
+      ],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": []
+    },
+    {
+      "id": "plan",
+      "layout": "table",
+      "title": "Validation priorities",
+      "eyebrow": "Fictional test case",
+      "body": [],
+      "labels": [],
+      "metric_ids": [],
+      "source_ids": [],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": [
+        [
+          "Test",
+          "Decision"
+        ],
+        [
+          "Return loop",
+          "Measure cycle time"
+        ],
+        [
+          "Collection",
+          "Measure cost per route"
+        ],
+        [
+          "Repeat orders",
+          "Measure retention"
+        ]
+      ]
+    },
+    {
+      "id": "flow",
+      "layout": "process",
+      "title": "The proposed return loop",
+      "eyebrow": "Fictional test case",
+      "body": [
+        "Issue reusable pack",
+        "Collect returned pack",
+        "Inspect and clean",
+        "Reissue"
+      ],
+      "labels": [
+        "Issue",
+        "Collect",
+        "Inspect",
+        "Reissue"
+      ],
+      "metric_ids": [],
+      "source_ids": [],
+      "notes": "Synthetic mechanics fixture; no actual company.",
+      "rows": []
+    }
+  ]
+}

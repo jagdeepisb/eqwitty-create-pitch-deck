@@ -1,0 +1,25 @@
+# Presentation engineering, motion and delivery
+
+## Select a medium
+
+Native PowerPoint suits editable stakeholder handoff and conventional meeting rooms; Google Slides supports collaborative editing; PDF is useful for stable asynchronous distribution; interactive HTML suits intentional navigation and progressive explanation. Evaluate access, offline operation, security, editability, browser requirements, portability, licensing, accessible reading order, export fidelity and recipient workflow. Do not choose JavaScript solely to demonstrate technical novelty.
+
+A native deck should use master layouts, named shapes, theme fonts/colors, editable charts or diagrams where appropriate, logical reading order, meaningful alternative text and notes. Embed or package fonts only if licensing permits; verify substitutions. Check that charts do not expose confidential workbook data. Inspect PowerPoint on target application, not only a third-party rendering. Google Slides imports may change font metrics and shape positioning; review imported result.
+
+## Web architecture
+
+Use stable slide IDs and a canonical storyboard separate from data and rendering. Keep assets local or explicitly approved; version dependencies, use reproducible builds and avoid network-required fonts for offline delivery. For a future renderer, define layout tokens, typed component interfaces, content validation, chart datasets, theme, navigation and print stylesheet independently. Reveal.js and similar frameworks can support slides and print; verify chosen version and export behavior before committing. For a highly tailored React/Vue deck, separate semantic DOM, SVG diagrams, charts and motion. Canvas/WebGL require accessible equivalent content and careful device testing; they are not defaults.
+
+Use a fixed design coordinate system scaled with preserved aspect ratio for presentation mode, and a separate reflowed reading mode when useful. Never assume that shrinking the canvas provides mobile readability. Support keyboard next/previous, focus management, visible progress, accessible navigation, deep links and non-pointer controls. Ensure no hidden content receives focus. Offline bundles must contain required assets. Test with network disabled. Do not embed secrets or personal data in client-side code, source maps or distributed bundles.
+
+## Motion grammar
+
+Motion must serve explanation: reveal a premise before consequence, trace an interface, show movement through a workflow, compare a change, or preserve object identity during a transition. Static evidence must remain interpretable. Use short restrained transitions as a house default (roughly 150–300 ms for small state changes, 300–700 ms for explanatory movement); calibrate by complexity and viewing environment. No universal timing guarantees comprehension. Avoid continuous ambient motion during reading. Do not animate numbers through invented intermediate observations: interpolate geometry only when it is clear that the motion is illustrative. Show actual endpoints and units. For bar reveals keep common baseline and scale; for line charts preserve time axis; for changing pie composition prefer static comparable bars when accuracy matters. Avoid excessive bounce, overshoot, parallax, auto-advancing, flashing and motion that obscures disclosures.
+
+Define animation state: trigger, start, end, property, duration, easing, dependencies, reduced-motion alternative, reverse/navigation behavior, presenter override and static print state. Prefer transform and opacity for performant UI transitions when appropriate; use measured layout and animation profiling, not blind optimization. Test interrupting, backtracking, skipping and revisiting states. Honor reduced-motion preference and offer controls for applicable auto-moving content. Apply WCAG requirements to web deliverables; avoid unsafe flashing.
+
+## Export and inspection
+
+PDF: ensure complete static content including final motion states or explicit build pages, selectable text, correct page boxes, links, image quality and font behavior. Use tagged output and check reading order when supported; do not claim accessibility from visual inspection alone. Reopen exported file in at least the intended reader. PPTX: inspect all slides in intended app, including notes, charts, hyperlinks, embedded objects, fonts and animation. HTML: check keyboard, touch, navigation history, fullscreen, responsive reading mode, printing, offline mode and reduced motion. Video: ensure captions, transcript, safe areas, readable dwell times and correct audio; avoid encoding-only evidence.
+
+Test slide-by-slide at intended size, thumbnail, laptop and projected display if applicable. Inspect raster previews for overlap, clipped elements, font substitutions, alignment and blank frames; manually check semantics. Automated screenshots and bounding-box checks are aids, not substitutes for visual inspection. Record tools and versions, dependency hashes if relevant, build command, artifacts, limitations and reviewer. The optional local renderer and sample are described in [runtime instructions](../runtime/README.md).

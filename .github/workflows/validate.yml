@@ -1,0 +1,52 @@
+name: Validate creation toolkit
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/validate.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libreoffice-impress poppler-utils fonts-liberation
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/check_release.py
+      - run: python -m unittest discover -s tests -v
+      - run: python runtime/deck.py render fixtures/fictional.json output/example --pdf
+      - run: mkdir -p output/preview && pdftoppm -scale-to 1000 -png output/example/deck.pdf output/preview/slide
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fictional-creation-example
+          path: output/
+          retention-days: 7
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.repository == 'jagdeepisb/eqwitty-create-pitch-deck' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish eqwitty-create-pitch-deck v0.1.0 after validation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the verified migration of v0.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = '0.1.0'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create v0.1.0 --target "$GITHUB_SHA" --title "Create a Pitch Deck v0.1.0" --notes-file release/v0.1.0.md --latest

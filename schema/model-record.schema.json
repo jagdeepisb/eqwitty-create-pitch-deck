@@ -1,0 +1,2222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revenue engine specific record",
+  "description": "Each material engine requires its own record. Available fields must reference evidence-bearing claims or metrics; notes explain scope and missingness.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/subscription_saas"
+    },
+    {
+      "$ref": "#/$defs/usage_api_cloud"
+    },
+    {
+      "$ref": "#/$defs/ai_software"
+    },
+    {
+      "$ref": "#/$defs/marketplace"
+    },
+    {
+      "$ref": "#/$defs/ecommerce_d2c"
+    },
+    {
+      "$ref": "#/$defs/retail_locations"
+    },
+    {
+      "$ref": "#/$defs/consumer_app_media"
+    },
+    {
+      "$ref": "#/$defs/advertising"
+    },
+    {
+      "$ref": "#/$defs/fintech_payments"
+    },
+    {
+      "$ref": "#/$defs/lending"
+    },
+    {
+      "$ref": "#/$defs/insurance"
+    },
+    {
+      "$ref": "#/$defs/asset_management"
+    },
+    {
+      "$ref": "#/$defs/hardware_iot"
+    },
+    {
+      "$ref": "#/$defs/manufacturing"
+    },
+    {
+      "$ref": "#/$defs/logistics"
+    },
+    {
+      "$ref": "#/$defs/services_consulting"
+    },
+    {
+      "$ref": "#/$defs/franchise_licensing"
+    },
+    {
+      "$ref": "#/$defs/education"
+    },
+    {
+      "$ref": "#/$defs/healthtech_provider"
+    },
+    {
+      "$ref": "#/$defs/biotech_pharma"
+    },
+    {
+      "$ref": "#/$defs/medical_device"
+    },
+    {
+      "$ref": "#/$defs/deeptech"
+    },
+    {
+      "$ref": "#/$defs/energy_climate"
+    },
+    {
+      "$ref": "#/$defs/infrastructure_real_assets"
+    },
+    {
+      "$ref": "#/$defs/agriculture_food"
+    },
+    {
+      "$ref": "#/$defs/games"
+    },
+    {
+      "$ref": "#/$defs/ip_royalty"
+    },
+    {
+      "$ref": "#/$defs/public_benefit_nonprofit"
+    },
+    {
+      "$ref": "#/$defs/other"
+    }
+  ],
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "claim_ids",
+        "metric_ids",
+        "note"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "available",
+            "unknown",
+            "not_applicable",
+            "disputed"
+          ]
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "metric_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "available"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "claim_ids": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "metric_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "subscription_saas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "subscription_saas"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contract_terms",
+            "pricing_tiers",
+            "subscription_revenue",
+            "opening_arr",
+            "new_arr",
+            "expansion_arr",
+            "contraction_arr",
+            "churn_arr",
+            "closing_arr",
+            "logo_retention",
+            "revenue_retention",
+            "gross_margin",
+            "acquisition_cost",
+            "payback",
+            "sales_cycle",
+            "concentration",
+            "renewal_schedule"
+          ],
+          "properties": {
+            "contract_terms": {
+              "$ref": "#/$defs/observation"
+            },
+            "pricing_tiers": {
+              "$ref": "#/$defs/observation"
+            },
+            "subscription_revenue": {
+              "$ref": "#/$defs/observation"
+            },
+            "opening_arr": {
+              "$ref": "#/$defs/observation"
+            },
+            "new_arr": {
+              "$ref": "#/$defs/observation"
+            },
+            "expansion_arr": {
+              "$ref": "#/$defs/observation"
+            },
+            "contraction_arr": {
+              "$ref": "#/$defs/observation"
+            },
+            "churn_arr": {
+              "$ref": "#/$defs/observation"
+            },
+            "closing_arr": {
+              "$ref": "#/$defs/observation"
+            },
+            "logo_retention": {
+              "$ref": "#/$defs/observation"
+            },
+            "revenue_retention": {
+              "$ref": "#/$defs/observation"
+            },
+            "gross_margin": {
+              "$ref": "#/$defs/observation"
+            },
+            "acquisition_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "payback": {
+              "$ref": "#/$defs/observation"
+            },
+            "sales_cycle": {
+              "$ref": "#/$defs/observation"
+            },
+            "concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "renewal_schedule": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "usage_api_cloud": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "usage_api_cloud"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "billable_unit",
+            "usage_volume",
+            "pricing_tiers",
+            "minimum_commitments",
+            "overages",
+            "consumption_cohorts",
+            "customer_concentration",
+            "compute_cost",
+            "data_cost",
+            "utilization",
+            "gross_margin",
+            "capacity_constraints"
+          ],
+          "properties": {
+            "billable_unit": {
+              "$ref": "#/$defs/observation"
+            },
+            "usage_volume": {
+              "$ref": "#/$defs/observation"
+            },
+            "pricing_tiers": {
+              "$ref": "#/$defs/observation"
+            },
+            "minimum_commitments": {
+              "$ref": "#/$defs/observation"
+            },
+            "overages": {
+              "$ref": "#/$defs/observation"
+            },
+            "consumption_cohorts": {
+              "$ref": "#/$defs/observation"
+            },
+            "customer_concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "compute_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "data_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "utilization": {
+              "$ref": "#/$defs/observation"
+            },
+            "gross_margin": {
+              "$ref": "#/$defs/observation"
+            },
+            "capacity_constraints": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "ai_software": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "ai_software"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "workflow_baseline",
+            "evaluation_dataset",
+            "quality_metrics",
+            "error_severity",
+            "human_review",
+            "latency",
+            "inference_cost",
+            "data_rights",
+            "model_dependencies",
+            "evaluation_reproducibility",
+            "deployment_constraints",
+            "security",
+            "customer_value"
+          ],
+          "properties": {
+            "workflow_baseline": {
+              "$ref": "#/$defs/observation"
+            },
+            "evaluation_dataset": {
+              "$ref": "#/$defs/observation"
+            },
+            "quality_metrics": {
+              "$ref": "#/$defs/observation"
+            },
+            "error_severity": {
+              "$ref": "#/$defs/observation"
+            },
+            "human_review": {
+              "$ref": "#/$defs/observation"
+            },
+            "latency": {
+              "$ref": "#/$defs/observation"
+            },
+            "inference_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "data_rights": {
+              "$ref": "#/$defs/observation"
+            },
+            "model_dependencies": {
+              "$ref": "#/$defs/observation"
+            },
+            "evaluation_reproducibility": {
+              "$ref": "#/$defs/observation"
+            },
+            "deployment_constraints": {
+              "$ref": "#/$defs/observation"
+            },
+            "security": {
+              "$ref": "#/$defs/observation"
+            },
+            "customer_value": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "marketplace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "marketplace"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "buyer_definition",
+            "seller_definition",
+            "active_buyers",
+            "active_sellers",
+            "order_volume",
+            "gmv",
+            "refunds",
+            "platform_revenue",
+            "take_rate",
+            "match_rate",
+            "time_to_match",
+            "market_depth",
+            "geographic_liquidity",
+            "repeat_rate",
+            "buyer_concentration",
+            "seller_concentration",
+            "incentives",
+            "contribution",
+            "disintermediation"
+          ],
+          "properties": {
+            "buyer_definition": {
+              "$ref": "#/$defs/observation"
+            },
+            "seller_definition": {
+              "$ref": "#/$defs/observation"
+            },
+            "active_buyers": {
+              "$ref": "#/$defs/observation"
+            },
+            "active_sellers": {
+              "$ref": "#/$defs/observation"
+            },
+            "order_volume": {
+              "$ref": "#/$defs/observation"
+            },
+            "gmv": {
+              "$ref": "#/$defs/observation"
+            },
+            "refunds": {
+              "$ref": "#/$defs/observation"
+            },
+            "platform_revenue": {
+              "$ref": "#/$defs/observation"
+            },
+            "take_rate": {
+              "$ref": "#/$defs/observation"
+            },
+            "match_rate": {
+              "$ref": "#/$defs/observation"
+            },
+            "time_to_match": {
+              "$ref": "#/$defs/observation"
+            },
+            "market_depth": {
+              "$ref": "#/$defs/observation"
+            },
+            "geographic_liquidity": {
+              "$ref": "#/$defs/observation"
+            },
+            "repeat_rate": {
+              "$ref": "#/$defs/observation"
+            },
+            "buyer_concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "seller_concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "incentives": {
+              "$ref": "#/$defs/observation"
+            },
+            "contribution": {
+              "$ref": "#/$defs/observation"
+            },
+            "disintermediation": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "ecommerce_d2c": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "ecommerce_d2c"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "orders",
+            "gross_order_value",
+            "discounts",
+            "returns",
+            "net_sales",
+            "aov",
+            "repeat_purchase",
+            "channel_mix",
+            "landed_cogs",
+            "fulfillment_cost",
+            "acquisition_cost",
+            "inventory_turns",
+            "working_capital"
+          ],
+          "properties": {
+            "orders": {
+              "$ref": "#/$defs/observation"
+            },
+            "gross_order_value": {
+              "$ref": "#/$defs/observation"
+            },
+            "discounts": {
+              "$ref": "#/$defs/observation"
+            },
+            "returns": {
+              "$ref": "#/$defs/observation"
+            },
+            "net_sales": {
+              "$ref": "#/$defs/observation"
+            },
+            "aov": {
+              "$ref": "#/$defs/observation"
+            },
+            "repeat_purchase": {
+              "$ref": "#/$defs/observation"
+            },
+            "channel_mix": {
+              "$ref": "#/$defs/observation"
+            },
+            "landed_cogs": {
+              "$ref": "#/$defs/observation"
+            },
+            "fulfillment_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "acquisition_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "inventory_turns": {
+              "$ref": "#/$defs/observation"
+            },
+            "working_capital": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "retail_locations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "retail_locations"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "store_count",
+            "store_cohorts",
+            "same_store_sales",
+            "footfall",
+            "conversion",
+            "basket_size",
+            "occupancy_cost",
+            "labor",
+            "capex",
+            "ramp_schedule",
+            "four_wall_contribution",
+            "leases"
+          ],
+          "properties": {
+            "store_count": {
+              "$ref": "#/$defs/observation"
+            },
+            "store_cohorts": {
+              "$ref": "#/$defs/observation"
+            },
+            "same_store_sales": {
+              "$ref": "#/$defs/observation"
+            },
+            "footfall": {
+              "$ref": "#/$defs/observation"
+            },
+            "conversion": {
+              "$ref": "#/$defs/observation"
+            },
+            "basket_size": {
+              "$ref": "#/$defs/observation"
+            },
+            "occupancy_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "labor": {
+              "$ref": "#/$defs/observation"
+            },
+            "capex": {
+              "$ref": "#/$defs/observation"
+            },
+            "ramp_schedule": {
+              "$ref": "#/$defs/observation"
+            },
+            "four_wall_contribution": {
+              "$ref": "#/$defs/observation"
+            },
+            "leases": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "consumer_app_media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "consumer_app_media"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "active_user_definition",
+            "active_users",
+            "engagement",
+            "retention",
+            "paid_conversion",
+            "revenue_per_user",
+            "ad_yield",
+            "content_cost",
+            "moderation_cost",
+            "acquisition_cost",
+            "platform_dependency"
+          ],
+          "properties": {
+            "active_user_definition": {
+              "$ref": "#/$defs/observation"
+            },
+            "active_users": {
+              "$ref": "#/$defs/observation"
+            },
+            "engagement": {
+              "$ref": "#/$defs/observation"
+            },
+            "retention": {
+              "$ref": "#/$defs/observation"
+            },
+            "paid_conversion": {
+              "$ref": "#/$defs/observation"
+            },
+            "revenue_per_user": {
+              "$ref": "#/$defs/observation"
+            },
+            "ad_yield": {
+              "$ref": "#/$defs/observation"
+            },
+            "content_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "moderation_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "acquisition_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "platform_dependency": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "advertising": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "advertising"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inventory",
+            "impressions",
+            "fill_rate",
+            "cpm",
+            "net_revenue_share",
+            "advertiser_concentration",
+            "viewability",
+            "invalid_traffic",
+            "acquisition_cost",
+            "privacy_constraints"
+          ],
+          "properties": {
+            "inventory": {
+              "$ref": "#/$defs/observation"
+            },
+            "impressions": {
+              "$ref": "#/$defs/observation"
+            },
+            "fill_rate": {
+              "$ref": "#/$defs/observation"
+            },
+            "cpm": {
+              "$ref": "#/$defs/observation"
+            },
+            "net_revenue_share": {
+              "$ref": "#/$defs/observation"
+            },
+            "advertiser_concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "viewability": {
+              "$ref": "#/$defs/observation"
+            },
+            "invalid_traffic": {
+              "$ref": "#/$defs/observation"
+            },
+            "acquisition_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "privacy_constraints": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "fintech_payments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "fintech_payments"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tpv",
+            "transaction_count",
+            "net_yield",
+            "authorization_rate",
+            "fraud_losses",
+            "chargebacks",
+            "network_fees",
+            "settlement_lag",
+            "regulatory_status",
+            "customer_concentration"
+          ],
+          "properties": {
+            "tpv": {
+              "$ref": "#/$defs/observation"
+            },
+            "transaction_count": {
+              "$ref": "#/$defs/observation"
+            },
+            "net_yield": {
+              "$ref": "#/$defs/observation"
+            },
+            "authorization_rate": {
+              "$ref": "#/$defs/observation"
+            },
+            "fraud_losses": {
+              "$ref": "#/$defs/observation"
+            },
+            "chargebacks": {
+              "$ref": "#/$defs/observation"
+            },
+            "network_fees": {
+              "$ref": "#/$defs/observation"
+            },
+            "settlement_lag": {
+              "$ref": "#/$defs/observation"
+            },
+            "regulatory_status": {
+              "$ref": "#/$defs/observation"
+            },
+            "customer_concentration": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "lending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "lending"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "originations",
+            "outstanding_receivables",
+            "vintage",
+            "yield",
+            "funding_cost",
+            "delinquency",
+            "default",
+            "recovery",
+            "expected_credit_loss",
+            "capital_requirements",
+            "collateral",
+            "covenants",
+            "liquidity"
+          ],
+          "properties": {
+            "originations": {
+              "$ref": "#/$defs/observation"
+            },
+            "outstanding_receivables": {
+              "$ref": "#/$defs/observation"
+            },
+            "vintage": {
+              "$ref": "#/$defs/observation"
+            },
+            "yield": {
+              "$ref": "#/$defs/observation"
+            },
+            "funding_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "delinquency": {
+              "$ref": "#/$defs/observation"
+            },
+            "default": {
+              "$ref": "#/$defs/observation"
+            },
+            "recovery": {
+              "$ref": "#/$defs/observation"
+            },
+            "expected_credit_loss": {
+              "$ref": "#/$defs/observation"
+            },
+            "capital_requirements": {
+              "$ref": "#/$defs/observation"
+            },
+            "collateral": {
+              "$ref": "#/$defs/observation"
+            },
+            "covenants": {
+              "$ref": "#/$defs/observation"
+            },
+            "liquidity": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "insurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "insurance"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model",
+            "written_premiums",
+            "earned_premiums",
+            "commission",
+            "underwriting_revenue",
+            "claims",
+            "loss_ratio",
+            "expense_ratio",
+            "reserves",
+            "reinsurance",
+            "solvency",
+            "regulatory_status"
+          ],
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/observation"
+            },
+            "written_premiums": {
+              "$ref": "#/$defs/observation"
+            },
+            "earned_premiums": {
+              "$ref": "#/$defs/observation"
+            },
+            "commission": {
+              "$ref": "#/$defs/observation"
+            },
+            "underwriting_revenue": {
+              "$ref": "#/$defs/observation"
+            },
+            "claims": {
+              "$ref": "#/$defs/observation"
+            },
+            "loss_ratio": {
+              "$ref": "#/$defs/observation"
+            },
+            "expense_ratio": {
+              "$ref": "#/$defs/observation"
+            },
+            "reserves": {
+              "$ref": "#/$defs/observation"
+            },
+            "reinsurance": {
+              "$ref": "#/$defs/observation"
+            },
+            "solvency": {
+              "$ref": "#/$defs/observation"
+            },
+            "regulatory_status": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "asset_management": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "asset_management"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "opening_aum",
+            "inflows",
+            "outflows",
+            "investment_performance",
+            "closing_aum",
+            "base_fee",
+            "performance_fee",
+            "high_water_mark",
+            "concentration",
+            "retention",
+            "regulatory_status"
+          ],
+          "properties": {
+            "opening_aum": {
+              "$ref": "#/$defs/observation"
+            },
+            "inflows": {
+              "$ref": "#/$defs/observation"
+            },
+            "outflows": {
+              "$ref": "#/$defs/observation"
+            },
+            "investment_performance": {
+              "$ref": "#/$defs/observation"
+            },
+            "closing_aum": {
+              "$ref": "#/$defs/observation"
+            },
+            "base_fee": {
+              "$ref": "#/$defs/observation"
+            },
+            "performance_fee": {
+              "$ref": "#/$defs/observation"
+            },
+            "high_water_mark": {
+              "$ref": "#/$defs/observation"
+            },
+            "concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "retention": {
+              "$ref": "#/$defs/observation"
+            },
+            "regulatory_status": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "hardware_iot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "hardware_iot"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bill_of_materials",
+            "yield",
+            "supplier_lead_times",
+            "production_capacity",
+            "unit_cost",
+            "warranty",
+            "certifications",
+            "installed_base",
+            "channel_margin",
+            "cash_cycle",
+            "repairability"
+          ],
+          "properties": {
+            "bill_of_materials": {
+              "$ref": "#/$defs/observation"
+            },
+            "yield": {
+              "$ref": "#/$defs/observation"
+            },
+            "supplier_lead_times": {
+              "$ref": "#/$defs/observation"
+            },
+            "production_capacity": {
+              "$ref": "#/$defs/observation"
+            },
+            "unit_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "warranty": {
+              "$ref": "#/$defs/observation"
+            },
+            "certifications": {
+              "$ref": "#/$defs/observation"
+            },
+            "installed_base": {
+              "$ref": "#/$defs/observation"
+            },
+            "channel_margin": {
+              "$ref": "#/$defs/observation"
+            },
+            "cash_cycle": {
+              "$ref": "#/$defs/observation"
+            },
+            "repairability": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "manufacturing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "manufacturing"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "capacity",
+            "utilization",
+            "availability",
+            "performance",
+            "quality",
+            "yield",
+            "scrap",
+            "input_cost",
+            "contracted_volume",
+            "capex",
+            "maintenance",
+            "unit_cost"
+          ],
+          "properties": {
+            "capacity": {
+              "$ref": "#/$defs/observation"
+            },
+            "utilization": {
+              "$ref": "#/$defs/observation"
+            },
+            "availability": {
+              "$ref": "#/$defs/observation"
+            },
+            "performance": {
+              "$ref": "#/$defs/observation"
+            },
+            "quality": {
+              "$ref": "#/$defs/observation"
+            },
+            "yield": {
+              "$ref": "#/$defs/observation"
+            },
+            "scrap": {
+              "$ref": "#/$defs/observation"
+            },
+            "input_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "contracted_volume": {
+              "$ref": "#/$defs/observation"
+            },
+            "capex": {
+              "$ref": "#/$defs/observation"
+            },
+            "maintenance": {
+              "$ref": "#/$defs/observation"
+            },
+            "unit_cost": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "logistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "logistics"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "shipments",
+            "distance",
+            "density",
+            "utilization",
+            "route_contribution",
+            "fuel_cost",
+            "empty_miles",
+            "fulfillment_cost",
+            "service_level",
+            "claims",
+            "fleet_capex"
+          ],
+          "properties": {
+            "shipments": {
+              "$ref": "#/$defs/observation"
+            },
+            "distance": {
+              "$ref": "#/$defs/observation"
+            },
+            "density": {
+              "$ref": "#/$defs/observation"
+            },
+            "utilization": {
+              "$ref": "#/$defs/observation"
+            },
+            "route_contribution": {
+              "$ref": "#/$defs/observation"
+            },
+            "fuel_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "empty_miles": {
+              "$ref": "#/$defs/observation"
+            },
+            "fulfillment_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "service_level": {
+              "$ref": "#/$defs/observation"
+            },
+            "claims": {
+              "$ref": "#/$defs/observation"
+            },
+            "fleet_capex": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "services_consulting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "services_consulting"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "billable_headcount",
+            "available_hours",
+            "utilization",
+            "bill_rate",
+            "realization",
+            "delivery_cost",
+            "gross_margin",
+            "backlog",
+            "concentration",
+            "hiring_capacity"
+          ],
+          "properties": {
+            "billable_headcount": {
+              "$ref": "#/$defs/observation"
+            },
+            "available_hours": {
+              "$ref": "#/$defs/observation"
+            },
+            "utilization": {
+              "$ref": "#/$defs/observation"
+            },
+            "bill_rate": {
+              "$ref": "#/$defs/observation"
+            },
+            "realization": {
+              "$ref": "#/$defs/observation"
+            },
+            "delivery_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "gross_margin": {
+              "$ref": "#/$defs/observation"
+            },
+            "backlog": {
+              "$ref": "#/$defs/observation"
+            },
+            "concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "hiring_capacity": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "franchise_licensing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "franchise_licensing"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit_count",
+            "unit_cohorts",
+            "franchise_fees",
+            "royalties",
+            "territory",
+            "rights_term",
+            "renewal",
+            "franchisee_unit_economics",
+            "support_cost",
+            "quality_control"
+          ],
+          "properties": {
+            "unit_count": {
+              "$ref": "#/$defs/observation"
+            },
+            "unit_cohorts": {
+              "$ref": "#/$defs/observation"
+            },
+            "franchise_fees": {
+              "$ref": "#/$defs/observation"
+            },
+            "royalties": {
+              "$ref": "#/$defs/observation"
+            },
+            "territory": {
+              "$ref": "#/$defs/observation"
+            },
+            "rights_term": {
+              "$ref": "#/$defs/observation"
+            },
+            "renewal": {
+              "$ref": "#/$defs/observation"
+            },
+            "franchisee_unit_economics": {
+              "$ref": "#/$defs/observation"
+            },
+            "support_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "quality_control": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "education"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enrollment",
+            "completion",
+            "outcome_definition",
+            "outcomes",
+            "measurement_method",
+            "acquisition_cost",
+            "pricing",
+            "delivery_cost",
+            "accreditation",
+            "refund_policy"
+          ],
+          "properties": {
+            "enrollment": {
+              "$ref": "#/$defs/observation"
+            },
+            "completion": {
+              "$ref": "#/$defs/observation"
+            },
+            "outcome_definition": {
+              "$ref": "#/$defs/observation"
+            },
+            "outcomes": {
+              "$ref": "#/$defs/observation"
+            },
+            "measurement_method": {
+              "$ref": "#/$defs/observation"
+            },
+            "acquisition_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "pricing": {
+              "$ref": "#/$defs/observation"
+            },
+            "delivery_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "accreditation": {
+              "$ref": "#/$defs/observation"
+            },
+            "refund_policy": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "healthtech_provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "healthtech_provider"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "patient_journey",
+            "payer",
+            "reimbursement",
+            "workflow_adoption",
+            "clinical_outcomes",
+            "evidence_design",
+            "patient_safety",
+            "privacy_security",
+            "provider_capacity",
+            "delivery_cost"
+          ],
+          "properties": {
+            "patient_journey": {
+              "$ref": "#/$defs/observation"
+            },
+            "payer": {
+              "$ref": "#/$defs/observation"
+            },
+            "reimbursement": {
+              "$ref": "#/$defs/observation"
+            },
+            "workflow_adoption": {
+              "$ref": "#/$defs/observation"
+            },
+            "clinical_outcomes": {
+              "$ref": "#/$defs/observation"
+            },
+            "evidence_design": {
+              "$ref": "#/$defs/observation"
+            },
+            "patient_safety": {
+              "$ref": "#/$defs/observation"
+            },
+            "privacy_security": {
+              "$ref": "#/$defs/observation"
+            },
+            "provider_capacity": {
+              "$ref": "#/$defs/observation"
+            },
+            "delivery_cost": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "biotech_pharma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "biotech_pharma"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "target",
+            "indication",
+            "mechanism",
+            "trial_phase",
+            "endpoints",
+            "enrollment",
+            "safety",
+            "evidence_quality",
+            "intellectual_property",
+            "regulatory_path",
+            "development_budget",
+            "milestone_probability",
+            "commercialization_dependencies"
+          ],
+          "properties": {
+            "target": {
+              "$ref": "#/$defs/observation"
+            },
+            "indication": {
+              "$ref": "#/$defs/observation"
+            },
+            "mechanism": {
+              "$ref": "#/$defs/observation"
+            },
+            "trial_phase": {
+              "$ref": "#/$defs/observation"
+            },
+            "endpoints": {
+              "$ref": "#/$defs/observation"
+            },
+            "enrollment": {
+              "$ref": "#/$defs/observation"
+            },
+            "safety": {
+              "$ref": "#/$defs/observation"
+            },
+            "evidence_quality": {
+              "$ref": "#/$defs/observation"
+            },
+            "intellectual_property": {
+              "$ref": "#/$defs/observation"
+            },
+            "regulatory_path": {
+              "$ref": "#/$defs/observation"
+            },
+            "development_budget": {
+              "$ref": "#/$defs/observation"
+            },
+            "milestone_probability": {
+              "$ref": "#/$defs/observation"
+            },
+            "commercialization_dependencies": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "medical_device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "medical_device"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "intended_use",
+            "classification",
+            "clinical_validation",
+            "regulatory_status",
+            "reimbursement",
+            "manufacturing_capacity",
+            "installed_units",
+            "consumables",
+            "warranty",
+            "postmarket_safety"
+          ],
+          "properties": {
+            "intended_use": {
+              "$ref": "#/$defs/observation"
+            },
+            "classification": {
+              "$ref": "#/$defs/observation"
+            },
+            "clinical_validation": {
+              "$ref": "#/$defs/observation"
+            },
+            "regulatory_status": {
+              "$ref": "#/$defs/observation"
+            },
+            "reimbursement": {
+              "$ref": "#/$defs/observation"
+            },
+            "manufacturing_capacity": {
+              "$ref": "#/$defs/observation"
+            },
+            "installed_units": {
+              "$ref": "#/$defs/observation"
+            },
+            "consumables": {
+              "$ref": "#/$defs/observation"
+            },
+            "warranty": {
+              "$ref": "#/$defs/observation"
+            },
+            "postmarket_safety": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "deeptech": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "deeptech"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "technology_readiness",
+            "performance_baseline",
+            "reproducibility",
+            "independent_testing",
+            "scaleup_constraints",
+            "intellectual_property",
+            "capex",
+            "qualification_timeline"
+          ],
+          "properties": {
+            "technology_readiness": {
+              "$ref": "#/$defs/observation"
+            },
+            "performance_baseline": {
+              "$ref": "#/$defs/observation"
+            },
+            "reproducibility": {
+              "$ref": "#/$defs/observation"
+            },
+            "independent_testing": {
+              "$ref": "#/$defs/observation"
+            },
+            "scaleup_constraints": {
+              "$ref": "#/$defs/observation"
+            },
+            "intellectual_property": {
+              "$ref": "#/$defs/observation"
+            },
+            "capex": {
+              "$ref": "#/$defs/observation"
+            },
+            "qualification_timeline": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "energy_climate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "energy_climate"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "technology",
+            "efficiency",
+            "degradation",
+            "cost_per_unit",
+            "capacity_factor",
+            "permits",
+            "offtake",
+            "financing",
+            "emissions_boundary",
+            "lifecycle_baseline",
+            "verification"
+          ],
+          "properties": {
+            "technology": {
+              "$ref": "#/$defs/observation"
+            },
+            "efficiency": {
+              "$ref": "#/$defs/observation"
+            },
+            "degradation": {
+              "$ref": "#/$defs/observation"
+            },
+            "cost_per_unit": {
+              "$ref": "#/$defs/observation"
+            },
+            "capacity_factor": {
+              "$ref": "#/$defs/observation"
+            },
+            "permits": {
+              "$ref": "#/$defs/observation"
+            },
+            "offtake": {
+              "$ref": "#/$defs/observation"
+            },
+            "financing": {
+              "$ref": "#/$defs/observation"
+            },
+            "emissions_boundary": {
+              "$ref": "#/$defs/observation"
+            },
+            "lifecycle_baseline": {
+              "$ref": "#/$defs/observation"
+            },
+            "verification": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "infrastructure_real_assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "infrastructure_real_assets"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asset_life",
+            "capex",
+            "opex",
+            "utilization",
+            "contracted_revenue",
+            "permits",
+            "construction_schedule",
+            "debt",
+            "project_cash_flow",
+            "project_returns",
+            "sensitivity"
+          ],
+          "properties": {
+            "asset_life": {
+              "$ref": "#/$defs/observation"
+            },
+            "capex": {
+              "$ref": "#/$defs/observation"
+            },
+            "opex": {
+              "$ref": "#/$defs/observation"
+            },
+            "utilization": {
+              "$ref": "#/$defs/observation"
+            },
+            "contracted_revenue": {
+              "$ref": "#/$defs/observation"
+            },
+            "permits": {
+              "$ref": "#/$defs/observation"
+            },
+            "construction_schedule": {
+              "$ref": "#/$defs/observation"
+            },
+            "debt": {
+              "$ref": "#/$defs/observation"
+            },
+            "project_cash_flow": {
+              "$ref": "#/$defs/observation"
+            },
+            "project_returns": {
+              "$ref": "#/$defs/observation"
+            },
+            "sensitivity": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "agriculture_food": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "agriculture_food"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "yield",
+            "seasonality",
+            "spoilage",
+            "sourcing",
+            "commodity_exposure",
+            "channel_mix",
+            "certifications",
+            "traceability",
+            "working_capital"
+          ],
+          "properties": {
+            "yield": {
+              "$ref": "#/$defs/observation"
+            },
+            "seasonality": {
+              "$ref": "#/$defs/observation"
+            },
+            "spoilage": {
+              "$ref": "#/$defs/observation"
+            },
+            "sourcing": {
+              "$ref": "#/$defs/observation"
+            },
+            "commodity_exposure": {
+              "$ref": "#/$defs/observation"
+            },
+            "channel_mix": {
+              "$ref": "#/$defs/observation"
+            },
+            "certifications": {
+              "$ref": "#/$defs/observation"
+            },
+            "traceability": {
+              "$ref": "#/$defs/observation"
+            },
+            "working_capital": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "games": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "games"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "player_cohorts",
+            "retention",
+            "payer_conversion",
+            "arpdau",
+            "content_cadence",
+            "platform_fees",
+            "acquisition_cost",
+            "liveops_cost",
+            "moderation"
+          ],
+          "properties": {
+            "player_cohorts": {
+              "$ref": "#/$defs/observation"
+            },
+            "retention": {
+              "$ref": "#/$defs/observation"
+            },
+            "payer_conversion": {
+              "$ref": "#/$defs/observation"
+            },
+            "arpdau": {
+              "$ref": "#/$defs/observation"
+            },
+            "content_cadence": {
+              "$ref": "#/$defs/observation"
+            },
+            "platform_fees": {
+              "$ref": "#/$defs/observation"
+            },
+            "acquisition_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "liveops_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "moderation": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "ip_royalty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "ip_royalty"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ownership",
+            "territory",
+            "rights_term",
+            "royalty_base",
+            "royalty_rate",
+            "collections",
+            "enforcement",
+            "concentration",
+            "renewal"
+          ],
+          "properties": {
+            "ownership": {
+              "$ref": "#/$defs/observation"
+            },
+            "territory": {
+              "$ref": "#/$defs/observation"
+            },
+            "rights_term": {
+              "$ref": "#/$defs/observation"
+            },
+            "royalty_base": {
+              "$ref": "#/$defs/observation"
+            },
+            "royalty_rate": {
+              "$ref": "#/$defs/observation"
+            },
+            "collections": {
+              "$ref": "#/$defs/observation"
+            },
+            "enforcement": {
+              "$ref": "#/$defs/observation"
+            },
+            "concentration": {
+              "$ref": "#/$defs/observation"
+            },
+            "renewal": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "public_benefit_nonprofit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "public_benefit_nonprofit"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "beneficiary",
+            "funder",
+            "cost_per_outcome",
+            "restricted_funding",
+            "outcome_definition",
+            "measurement",
+            "attribution",
+            "operating_cost",
+            "funding_durability"
+          ],
+          "properties": {
+            "beneficiary": {
+              "$ref": "#/$defs/observation"
+            },
+            "funder": {
+              "$ref": "#/$defs/observation"
+            },
+            "cost_per_outcome": {
+              "$ref": "#/$defs/observation"
+            },
+            "restricted_funding": {
+              "$ref": "#/$defs/observation"
+            },
+            "outcome_definition": {
+              "$ref": "#/$defs/observation"
+            },
+            "measurement": {
+              "$ref": "#/$defs/observation"
+            },
+            "attribution": {
+              "$ref": "#/$defs/observation"
+            },
+            "operating_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "funding_durability": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    },
+    "other": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "model",
+        "fields"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "const": "other"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "payer",
+            "transaction",
+            "pricing",
+            "recognition",
+            "variable_cost",
+            "acquisition",
+            "capital",
+            "limiting_constraint",
+            "specialist_review"
+          ],
+          "properties": {
+            "payer": {
+              "$ref": "#/$defs/observation"
+            },
+            "transaction": {
+              "$ref": "#/$defs/observation"
+            },
+            "pricing": {
+              "$ref": "#/$defs/observation"
+            },
+            "recognition": {
+              "$ref": "#/$defs/observation"
+            },
+            "variable_cost": {
+              "$ref": "#/$defs/observation"
+            },
+            "acquisition": {
+              "$ref": "#/$defs/observation"
+            },
+            "capital": {
+              "$ref": "#/$defs/observation"
+            },
+            "limiting_constraint": {
+              "$ref": "#/$defs/observation"
+            },
+            "specialist_review": {
+              "$ref": "#/$defs/observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

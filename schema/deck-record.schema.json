@@ -1,0 +1,790 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pitch Deck OS record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "company_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legal_entity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "enum": [
+            "research",
+            "pre_product",
+            "early_commercial",
+            "growth",
+            "mature",
+            "unknown"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant": {
+          "enum": [
+            "live",
+            "read_ahead",
+            "diligence",
+            "demo_day",
+            "strategic",
+            "credit"
+          ]
+        },
+        "confidentiality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "company_name",
+        "legal_entity",
+        "as_of",
+        "jurisdictions",
+        "audience",
+        "decision",
+        "stage",
+        "currency",
+        "variant",
+        "confidentiality",
+        "unknowns"
+      ]
+    },
+    "business": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "customer_segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "buyers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "payers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "revenue_engines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model": {
+                "enum": [
+                  "subscription_saas",
+                  "usage_api_cloud",
+                  "ai_software",
+                  "marketplace",
+                  "ecommerce_d2c",
+                  "retail_locations",
+                  "consumer_app_media",
+                  "advertising",
+                  "fintech_payments",
+                  "lending",
+                  "insurance",
+                  "asset_management",
+                  "hardware_iot",
+                  "manufacturing",
+                  "logistics",
+                  "services_consulting",
+                  "franchise_licensing",
+                  "education",
+                  "healthtech_provider",
+                  "biotech_pharma",
+                  "medical_device",
+                  "deeptech",
+                  "energy_climate",
+                  "infrastructure_real_assets",
+                  "agriculture_food",
+                  "games",
+                  "ip_royalty",
+                  "public_benefit_nonprofit",
+                  "other"
+                ]
+              },
+              "segment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pricing_unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recognition_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "variable_costs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "acquisition_loop": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capital_requirements": {
+                "type": "string",
+                "minLength": 1
+              },
+              "limiting_constraints": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "id",
+              "model",
+              "segment",
+              "pricing_unit",
+              "recognition_basis",
+              "variable_costs",
+              "acquisition_loop",
+              "capital_requirements",
+              "limiting_constraints"
+            ]
+          }
+        },
+        "overlays": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "material_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "module": {
+                "type": "string",
+                "minLength": 1
+              },
+              "disposition": {
+                "enum": [
+                  "main",
+                  "appendix",
+                  "controlled_exhibit",
+                  "gap",
+                  "excluded"
+                ]
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "question",
+              "module",
+              "disposition",
+              "rationale"
+            ]
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "impact": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mitigation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "residual_risk": {
+                "type": "string",
+                "minLength": 1
+              },
+              "claim_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "id",
+              "description",
+              "impact",
+              "mitigation",
+              "residual_risk",
+              "claim_ids"
+            ]
+          }
+        }
+      },
+      "required": [
+        "purpose",
+        "products",
+        "customer_segments",
+        "buyers",
+        "payers",
+        "revenue_engines",
+        "overlays",
+        "material_questions",
+        "risks"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessed_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidentiality": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "locator",
+          "as_of",
+          "accessed_at",
+          "source_type",
+          "scope",
+          "limitations",
+          "confidentiality"
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "management_reported",
+              "estimate",
+              "assumption",
+              "forecast",
+              "plan",
+              "unknown",
+              "disputed"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "metric_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "qualification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "counterevidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "statement",
+          "status",
+          "scope",
+          "period",
+          "source_ids",
+          "metric_ids",
+          "qualification",
+          "counterevidence",
+          "owner"
+        ]
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period_start": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period_end": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "actual",
+              "forecast",
+              "estimate",
+              "unknown"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "assumption_claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "missing_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "definition",
+          "value",
+          "unit",
+          "currency",
+          "period_start",
+          "period_end",
+          "scope",
+          "method",
+          "status",
+          "source_ids",
+          "assumption_claim_ids",
+          "missing_reason"
+        ]
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_or_topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "claim_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "metric_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "status": {
+                  "enum": [
+                    "available",
+                    "unknown",
+                    "not_applicable",
+                    "disputed"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "description",
+                "claim_ids",
+                "metric_ids",
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "model_or_topic",
+          "observations"
+        ]
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "variant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "module": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "metric_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "visual_intent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speaker_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disclosure": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessibility_description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "reviewed",
+              "blocked",
+              "approved"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "variant",
+          "module",
+          "question",
+          "headline",
+          "claim_ids",
+          "metric_ids",
+          "visual_intent",
+          "speaker_notes",
+          "disclosure",
+          "accessibility_description",
+          "status"
+        ]
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slide_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor",
+              "preference"
+            ]
+          },
+          "finding": {
+            "type": "string",
+            "minLength": 1
+          },
+          "correction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved",
+              "accepted"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "reviewer",
+          "scope",
+          "slide_ids",
+          "severity",
+          "finding",
+          "correction",
+          "verification",
+          "status"
+        ]
+      }
+    },
+    "model_records": {
+      "type": "array",
+      "items": {
+        "$ref": "model-record.schema.json"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "brief",
+    "business",
+    "sources",
+    "claims",
+    "metrics",
+    "modules",
+    "slides",
+    "reviews",
+    "model_records"
+  ]
+}
