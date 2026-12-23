@@ -14,3 +14,5 @@ Use this checklist while preparing a new presentation. It is a release check, no
 Stop release for a material unsupported claim, contradictory or misleading financial figure, unreadable critical content, inappropriate confidential disclosure, or a broken requested output. Correct the issue or mark the deliverable as a draft and explain what is missing. A sparse concept can still have a useful working presentation if assumptions are explicit.
 
 Record the actual tools, sources and pages inspected. If source or native viewer access is unavailable, state that rather than claiming a pass. Keep the original files and supporting calculations with the new deck.
+
+For a funding ask, compare the [cash bridge](../runtime/README.md#check-a-proposed-financing) and slide values manually. A final surplus cannot offset a shortfall before closing. Test a title and chart change on a copy, reopen it, compare embedded inputs and visible series, then check the original PPTX against every PDF page.

@@ -21,12 +21,12 @@ Copy the [creation prompt](prompts/create-pitch-deck.md) into an AI agent with a
 ```text
 Create a pitch deck from my authorised materials using
 https://github.com/jagdeepisb/eqwitty-create-pitch-deck/releases/latest.
-Resolve the latest published release to its exact commit;
-if unavailable, pin an accessible commit and label it unpublished.
+Use my specified revision or resolve the latest stable release
+to an exact commit. If unavailable, disclose standalone mode.
 Read prompts/create-pitch-deck.md at that revision and follow
 the complete creation method. My audience and decision: [details].
 Distinguish evidence, assumptions and fictional examples.
-Deliver the actual editable deck and PDF where supported;
+Deliver an editable PPTX, PDF and chart inputs where supported,
 disclose missing evidence, tools and unperformed checks.
 ```
 

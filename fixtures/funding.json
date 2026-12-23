@@ -1,0 +1,9 @@
+{
+  "currency": "USD", "opening_available": 9000, "reserve": 2000, "gross_ask": 5000,
+  "basis_source": "Fictional timing exercise, all amounts in cents",
+  "events": [
+    {"id": "E1", "date": "2027-01-01", "order": 1, "kind": "use", "amount": 10500, "source": "Synthetic invoice", "purpose": "Complete pilot installation"},
+    {"id": "E2", "date": "2027-01-01", "order": 2, "kind": "raise", "amount": 5000, "source": "Synthetic terms", "purpose": "Proposed primary close"},
+    {"id": "E3", "date": "2027-01-01", "order": 3, "kind": "fee", "amount": 100, "source": "Synthetic fee quote", "purpose": "Closing cost"}
+  ]
+}

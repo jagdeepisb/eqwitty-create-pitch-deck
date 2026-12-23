@@ -1,5 +1,9 @@
 """Local, deterministic presentation utilities. All rendered results remain drafts."""
 import argparse
+if __package__:
+    from .funding import reconcile
+else:
+    from funding import reconcile
 import copy
 import hashlib
 import json
@@ -185,10 +189,12 @@ def fmt(m):
         number = number.rstrip("0").rstrip(".")
     return number + " " + m["unit"]
 
-def render(data, dest, pdf=False):
+def render(data, dest, pdf=False, funding=None):
     validate("render-spec",data)
+    bridge = reconcile(funding) if funding is not None else None
+    office = shutil.which("libreoffice") or shutil.which("soffice")
     if pdf:
-        require(shutil.which("libreoffice"), "LibreOffice required for PDF")
+        require(office, "LibreOffice required for PDF")
     dest=Path(dest)
     dest.mkdir(parents=True,exist_ok=False)
     th=data["theme"]; ms=index(data["metrics"]); ss=index(data["sources"])
@@ -266,9 +272,18 @@ def render(data, dest, pdf=False):
     out=dest/"deck.pptx"; p.save(out)
     require(len(Presentation(out).slides)==len(data["slides"]),"PPTX reopening failed")
     files=[out]
+    # Keep editable chart inputs and their slide mapping beside the native workbook.
+    inputs = dest/"chart-inputs.json"
+    write(inputs, [{"slide":s["id"], "series":[ms[m] for m in s["metric_ids"]]}
+                   for s in data["slides"] if s["layout"] in ("line", "bar")])
+    files.append(inputs)
+    if bridge is not None:
+        for name, record in (("funding-input.json", funding), ("funding-check.json", bridge)):
+            write(dest/name, record)
+            files.append(dest/name)
     if pdf:
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run(["libreoffice","-env:UserInstallation="+Path(tmp).as_uri(),"--headless","--convert-to","pdf","--outdir",str(dest.resolve()),str(out.resolve())],check=True,timeout=120,capture_output=True)
+            subprocess.run([office,"-env:UserInstallation="+Path(tmp).as_uri(),"--headless","--convert-to","pdf","--outdir",str(dest.resolve()),str(out.resolve())],check=True,timeout=120,capture_output=True)
         pdfpath=dest/"deck.pdf"; require(pdfpath.is_file() and pdfpath.stat().st_size>0,"PDF export failed")
         if shutil.which("pdfinfo"):
             info=subprocess.check_output(["pdfinfo",str(pdfpath)],text=True)
@@ -282,9 +297,10 @@ def main():
     sub=p.add_subparsers(dest="command",required=True)
     v=sub.add_parser("validate"); v.add_argument("kind"); v.add_argument("input")
     r=sub.add_parser("render"); r.add_argument("input"); r.add_argument("output"); r.add_argument("--pdf",action="store_true")
+    r.add_argument("--funding",help="Optional single-currency funding plan in integer minor units")
     a=p.parse_args()
     if a.command=="validate": validate(a.kind,read(a.input)); print("Validation passed")
-    elif a.command=="render": render(read(a.input),a.output,a.pdf)
+    elif a.command=="render": render(read(a.input),a.output,a.pdf,read(a.funding) if a.funding else None)
 
 if __name__=="__main__":
     main()

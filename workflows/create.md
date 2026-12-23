@@ -37,3 +37,9 @@ If external research is available and authorized, prioritize specific market, cu
 - Release status: **ready for intended use** only when relevant review gates are demonstrably passed; **working draft** when material evidence or quality tests remain; **fictional exercise** when the business is fictional (also report draft or reviewed status). A blocked draft may be useful, but must not be represented as investor-ready.
 
 Perform the creation checklist without assigning a numeric assessment score. Do not present self-review as independent external approval.
+
+## Final financing and edit checks
+
+Separate reach, active and paying customer counts. Tie each fundraising headline to a dated source and a common currency. Reconcile gross proceeds, fees, unrestricted opening cash, collections, milestone spending and ending reserve in clearing order. Run a smaller or delayed round and show the first shortfall. If the plan is missing, describe the evidence gap and use a provisional ask. See the [funding example](../runtime/README.md#check-a-proposed-financing).
+
+Save a disposable copy, change one title and one chart input, then reopen it and verify both the plotted values and embedded data. Check every slide against the exported PDF. Never distribute the test edits. Include the source register, forecast cutoffs, assumptions and editable chart inputs with the handoff.

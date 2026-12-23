@@ -1,5 +1,9 @@
 # Change history
 
+## 0.1.2 | Funding and editable chart checks
+
+Preserve the input formats. Add an optional ordered cash bridge, chart input export and editable text and native chart regression. Clarify the fallback when a release cannot be verified.
+
 ## 0.1.1 | Licensing and prompt portability
 
 Includes both licence texts, clarifies attribution and adds explicit standalone prompt instructions. Analytical formats are unchanged.
