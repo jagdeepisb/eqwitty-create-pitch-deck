@@ -75,3 +75,16 @@ class Delivery(unittest.TestCase):
         for word in ("published stable", "exact source commit", "standalone mode", "editable PPTX",
                      "chart inputs", "forecast", "ask", "reopen"):
             self.assertIn(word, prompt)
+
+    def test_funding_edits_and_restoration(self):
+        old = self.plan["gross_ask"]
+        for value in (None, "", "six", False, -1):
+            self.plan["gross_ask"] = value
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                reconcile(self.plan)
+        self.plan["gross_ask"] = old
+        self.assertEqual(reconcile(self.plan)["minimum_support"], 3500)
+        for name in ("prompts/create-pitch-deck.md", "workflows/create.md", "handbook/10-review.md"):
+            text = (ROOT/name).read_text()
+            self.assertIn("zero, blank, malformed and restored", text)
+            self.assertIn("check every sheet for formula errors", text)

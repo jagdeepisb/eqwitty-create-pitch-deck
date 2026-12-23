@@ -16,3 +16,5 @@ Stop release for a material unsupported claim, contradictory or misleading finan
 Record the actual tools, sources and pages inspected. If source or native viewer access is unavailable, state that rather than claiming a pass. Keep the original files and supporting calculations with the new deck.
 
 For a funding ask, compare the [cash bridge](../runtime/README.md#check-a-proposed-financing) and slide values manually. A final surplus cannot offset a shortfall before closing. Test a title and chart change on a copy, reopen it, compare embedded inputs and visible series, then check the original PPTX against every PDF page.
+
+For each editable funding input, test a valid change, zero, blank, malformed and restored values in a spreadsheet engine. Missing or invalid inputs must block affected calculations throughout the workbook. Show a clear message, keep a genuine zero distinct from missing data and check every sheet for formula errors after each edit. Verify net proceeds, first shortfall, remaining cash and all reconciliation rows. Label the date and assumptions on static slide snapshots.
